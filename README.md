@@ -38,7 +38,30 @@ Cada integrante trabaja en su propia carpeta y rama sin pisar los archivos de lo
 | **6** | `client/src/modules/sync-hardware/` | `feat/m6-sync-qr` | Background Sync (+ fallback `online`), lector QR y Badging API |
 | **7** | `server/` + `client/src/modules/admin-inspector/` | `feat/m7-backend-admin` | Backend Express, Push VAPID, Panel Admin, Inspector PWA e HTTPS |
 
-> **Contratos congelados:** `shared/contracts.js` y `shared/mockStands.json` permiten que los Integrantes 1 al 6 desarrollen y prueben de forma asíncrona con `VITE_USE_MOCKS=true` sin esperar al backend.
+> **Contratos congelados:** `shared/contracts.js` y `shared/mockStands.json` permiten que los Integrantes 1 al 6 desarrollen y prueben de forma asíncrona con `VITE_USE_MOCKS=true` (ya activo por defecto en `client/.env.development`) sin esperar al backend.
+
+---
+
+## Arranque Rápido en `localhost`
+
+Requisitos: **Node.js 20+** y **npm**.
+
+```bash
+# 1. Instalar dependencias de cliente y servidor (desde la raíz expostand-pwa-fni/)
+npm run install:all
+
+# 2. Levantar el frontend React + Vite (http://localhost:5173)
+npm run dev:client
+
+# 3. (Opcional / Integrante 7) Levantar el servidor Express en otra terminal (http://localhost:4000)
+npm run dev:server
+
+# 4. Probar build de producción con Service Worker compilado (http://localhost:4173)
+npm run build:client
+npm run preview:client
+```
+
+> Para conectar tu frontend contra el servidor local real en lugar de `mockStands.json`, crea `client/.env.local` con `VITE_USE_MOCKS=false` (el archivo `.env.local` está ignorado en Git).
 
 ---
 

@@ -1,0 +1,12 @@
+{
+  "name": "ExpoStand PWA — Feria de Proyectos FNI",
+  "short_name": "ExpoStand",
+  "description": "Catálogo offline, votación por QR y evaluación de jurados para la feria universitaria.",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F8FAFC",
+  "theme_color": "#1E40AF",
+  "icons": []
+}

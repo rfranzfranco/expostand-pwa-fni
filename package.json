@@ -1,0 +1,14 @@
+{
+  "name": "expostand-pwa-fni",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "ExpoStand PWA — Feria de Proyectos Universitarios FNI (monorepo de 7 integrantes)",
+  "scripts": {
+    "install:all": "npm --prefix client install && npm --prefix server install",
+    "dev:client": "npm --prefix client run dev",
+    "dev:server": "npm --prefix server run dev",
+    "build:client": "npm --prefix client run build",
+    "preview:client": "npm --prefix client run preview"
+  }
+}
