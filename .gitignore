@@ -29,9 +29,3 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 .idea/
-
-# Material local de apoyo previo (no se sube al repositorio del equipo)
-Temas_expuestos_grupo_1_y_2/
-ideas PWA ejemplo practico.pdf
-Propuestas_PWA_3_Ideas.pdf
-Prompt Genera PRD.txt

@@ -1,7 +1,7 @@
 # Planificación de Trabajo en Equipo (7 Integrantes): ExpoStand PWA
 
 > **Modalidad:** Desarrollo **asíncrono y desacoplado** (sin cronograma fijo por días ni horarios rígidos). Cada integrante avanza según su disponibilidad horaria y se integra mediante contratos congelados y checklists de entregables.  
-> **Base técnica:** [01_PRD_ExpoStand_PWA.md](file:///d:/SEM%202-26/INF3911A%20-%20Desarrollo%20de%20aplicaciones%20web/expo_PWA_Ejemplo_Practico/docs/01_PRD_ExpoStand_PWA.md) y [02_SDD_ExpoStand_PWA.md](file:///d:/SEM%202-26/INF3911A%20-%20Desarrollo%20de%20aplicaciones%20web/expo_PWA_Ejemplo_Practico/docs/02_SDD_ExpoStand_PWA.md).
+> **Base técnica:** [01_PRD_ExpoStand_PWA.md](./01_PRD_ExpoStand_PWA.md) y [02_SDD_ExpoStand_PWA.md](./02_SDD_ExpoStand_PWA.md).
 
 ---
 
