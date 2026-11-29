@@ -1,0 +1,90 @@
+{
+  "event": {
+    "id": "feria-fni-2026",
+    "nombre": "Feria Tecnológica de Proyectos FNI 2026",
+    "estado": "activo",
+    "fechaCierre": null
+  },
+  "stands": [
+    {
+      "code": "ST-01",
+      "nombreProyecto": "Sistema IoT de Calidad del Aire en Laboratorios",
+      "categoria": "IoT",
+      "integrantes": ["Ana Mamani", "Luis Quispe", "Diego Flores"],
+      "resumen": "Red de sensores de bajo costo para medir CO2, temperatura y humedad con alertas en tiempo real.",
+      "ubicacion": "Pabellón A - Mesa 1",
+      "horarioExposicion": "09:30 - 10:15",
+      "posterUrl": "/posters/st-01.webp"
+    },
+    {
+      "code": "ST-02",
+      "nombreProyecto": "Tutor Universitario con IA para Estructuras de Datos",
+      "categoria": "Inteligencia Artificial",
+      "integrantes": ["Camila Vargas", "Mateo Condori"],
+      "resumen": "Asistente interactivo que genera ejercicios paso a paso y visualizaciones de árboles y grafos.",
+      "ubicacion": "Pabellón A - Mesa 2",
+      "horarioExposicion": "10:15 - 11:00",
+      "posterUrl": "/posters/st-02.webp"
+    },
+    {
+      "code": "ST-03",
+      "nombreProyecto": "Gestor Offline de Inventarios para Talleres",
+      "categoria": "Desarrollo Web",
+      "integrantes": ["Sofía Choque", "Fernando Rojas", "Lucía Pérez"],
+      "resumen": "Aplicación web progresiva orientada a talleres de ingeniería sin conectividad estable.",
+      "ubicacion": "Pabellón A - Mesa 3",
+      "horarioExposicion": "11:00 - 11:45",
+      "posterUrl": "/posters/st-03.webp"
+    },
+    {
+      "code": "ST-04",
+      "nombreProyecto": "Detector de Intrusiones en Redes Académicas",
+      "categoria": "Ciberseguridad",
+      "integrantes": ["Carlos Mendoza", "Valeria Apaza"],
+      "resumen": "Monitor de tráfico local que clasifica anomalías de escaneo de puertos y ataques DoS.",
+      "ubicacion": "Pabellón B - Mesa 1",
+      "horarioExposicion": "11:45 - 12:30",
+      "posterUrl": "/posters/st-04.webp"
+    },
+    {
+      "code": "ST-05",
+      "nombreProyecto": "Brazo Robótico Clasificador por Visión Artificial",
+      "categoria": "Robótica",
+      "integrantes": ["Jorge Nina", "Paola Morales", "Kevin Cruz"],
+      "resumen": "Prototipo educativo capaz de separar piezas por color y geometría mediante cámara integrada.",
+      "ubicacion": "Pabellón B - Mesa 2",
+      "horarioExposicion": "14:00 - 14:45",
+      "posterUrl": "/posters/st-05.webp"
+    },
+    {
+      "code": "ST-06",
+      "nombreProyecto": "Mapa Interactivo de Transporte Urbano de Oruro",
+      "categoria": "Desarrollo Web",
+      "integrantes": ["Andrea Gutiérrez", "Rodrigo Lima"],
+      "resumen": "Consulta ligera de líneas, paradas y desvíos optimizada para teléfonos de gama baja.",
+      "ubicacion": "Pabellón B - Mesa 3",
+      "horarioExposicion": "14:45 - 15:30",
+      "posterUrl": "/posters/st-06.webp"
+    },
+    {
+      "code": "ST-07",
+      "nombreProyecto": "Panel Analítico de Consumo Eléctrico en Campus",
+      "categoria": "Ciencia de Datos",
+      "integrantes": ["Gabriela Herrera", "Iván Torres"],
+      "resumen": "Pronóstico de picos de consumo energético por bloque académico mediante series temporales.",
+      "ubicacion": "Pabellón C - Mesa 1",
+      "horarioExposicion": "15:30 - 16:15",
+      "posterUrl": "/posters/st-07.webp"
+    },
+    {
+      "code": "ST-08",
+      "nombreProyecto": "Sistema de Riego Inteligente con Energía Solar",
+      "categoria": "IoT",
+      "integrantes": ["Marco Salazar", "Elena Copa", "Cristian Aguilar"],
+      "resumen": "Automatización de riego agrícola según humedad del suelo y telemetría de bajo consumo.",
+      "ubicacion": "Pabellón C - Mesa 2",
+      "horarioExposicion": "16:15 - 17:00",
+      "posterUrl": "/posters/st-08.webp"
+    }
+  ]
+}
