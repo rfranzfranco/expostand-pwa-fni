@@ -44,10 +44,12 @@ Cada integrante trabaja en su propia carpeta y rama sin pisar los archivos de lo
 
 ## Flujo de Trabajo en Git (Para los 7 Integrantes)
 
+> **Prerrequisito:** Acepta primero la invitación como colaborador del repositorio privado en GitHub (revisa tu correo o notificaciones de GitHub).
+
 1. **Clonar el repositorio y cambiar a `develop`:**
    ```bash
-   git clone <URL_DEL_REPOSITORIO>
-   cd <NOMBRE_CARPETA>
+   git clone https://github.com/rfranzfranco/expostand-pwa-fni.git
+   cd expostand-pwa-fni
    git checkout develop
    git pull origin develop
    ```
