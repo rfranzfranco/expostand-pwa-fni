@@ -21,12 +21,16 @@ export function registerPushHandlers() {
       }
     }
 
+    const uniqueTag = `${data.tag || 'expostand-aviso'}-${Date.now()}`;
+    console.info('[SW Push] Mensaje recibido:', data);
+
     event.waitUntil(
       self.registration.showNotification(data.title, {
         body: data.body,
         icon: '/icons/icon-192.png',
         badge: '/icons/icon-192.png',
-        tag: data.tag || 'expostand-aviso',
+        tag: uniqueTag,
+        renotify: true,
         vibrate: [150, 80, 150],
         data: {
           url: typeof data.url === 'string' && data.url.startsWith('/') ? data.url : '/ranking',

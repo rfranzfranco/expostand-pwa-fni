@@ -96,7 +96,13 @@ export function createApp({ dataFilePath } = {}) {
 
     const indexHtml = path.join(CLIENT_DIST_DIR, 'index.html');
     app.use((req, res, next) => {
-      if (req.method === 'GET' && !req.path.startsWith('/api/') && existsSync(indexHtml)) {
+      const hasFileExtension = Boolean(path.extname(req.path));
+      if (
+        req.method === 'GET' &&
+        !req.path.startsWith('/api/') &&
+        !hasFileExtension &&
+        existsSync(indexHtml)
+      ) {
         res.setHeader('Cache-Control', 'no-cache');
         return res.sendFile(indexHtml);
       }
