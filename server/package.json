@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "node --watch src/index.js",
-    "start": "node src/index.js"
+    "start": "node src/index.js",
+    "vapid:generate": "web-push generate-vapid-keys",
+    "test:smoke": "node src/smokeTest.js"
   },
   "dependencies": {
     "cookie-parser": "^1.4.7",

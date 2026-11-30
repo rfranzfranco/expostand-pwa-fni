@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: expostand-pwa-fni
+    runtime: node
+    plan: free
+    buildCommand: npm run install:all && npm run build:client
+    startCommand: npm --prefix server run start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: VAPID_SUBJECT
+        value: mailto:contacto@expostand-fni.edu.bo
+      - key: VAPID_PUBLIC_KEY
+        sync: false
+      - key: VAPID_PRIVATE_KEY
+        sync: false
+      - key: ADMIN_PASSWORD
+        value: admin123
+      - key: JURY_PASSWORD
+        value: jurado123
