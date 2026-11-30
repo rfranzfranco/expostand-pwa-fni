@@ -3,7 +3,7 @@
  * Completar los 4 stores e índices definidos en docs/02_SDD_ExpoStand_PWA.md (§3.2).
  */
 import { openDB } from 'idb';
-import { IDB_CONFIG } from '../../../shared/contracts.js';
+import { IDB_CONFIG } from '../../../../shared/contracts.js';
 
 export function openExpoDb() {
   return openDB(IDB_CONFIG.DB_NAME, IDB_CONFIG.DB_VERSION, {
