@@ -349,5 +349,5 @@ dialog.m7-dialog h1 {
   margin: 0;
   font-weight: 700;
   text-align: end;
-  word-break: break-all;
+  overflow-wrap: anywhere;
 }

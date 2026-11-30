@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { EVENT_STATES, ROLES } from '../../../../shared/contracts.js';
 import {
   broadcastPushMessage,
@@ -7,11 +7,13 @@ import {
   getAdminSummary,
   getCurrentUser,
   IS_MOCK_MODE,
+  logout,
   reopenOfficialEvent,
 } from './adminApi.js';
 import './admin.css';
 
 export default function AdminPanel() {
+  const navigate = useNavigate();
   const [user, setUser] = useState(null);
   const [summary, setSummary] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -122,6 +124,20 @@ export default function AdminPanel() {
     }
   }
 
+  async function handleLogoutAndSwitch() {
+    setActionBusy(true);
+    try {
+      await logout();
+      setUser(null);
+      setSummary(null);
+      navigate('/login');
+    } catch (err) {
+      setFeedback({ type: 'err', text: err.message });
+    } finally {
+      setActionBusy(false);
+    }
+  }
+
   if (IS_MOCK_MODE) {
     return (
       <section className="m7-stack">
@@ -145,12 +161,22 @@ export default function AdminPanel() {
           Acceso restringido al Comité Organizador
         </h1>
         <p style={{ margin: 0, color: 'var(--color-muted)' }}>
-          Necesitas iniciar sesión con una cuenta de rol <strong>admin</strong> para cerrar la
-          votación oficial o emitir avisos Push masivos.
+          {user ? (
+            <>
+              Tu sesión actual es <strong>{user.nombre}</strong> (rol <code>{user.rol}</code>).
+              Necesitas cambiar a una cuenta de rol <strong>admin</strong> para gestionar el cierre
+              oficial y las notificaciones Push masivas.
+            </>
+          ) : (
+            <>
+              Necesitas iniciar sesión con una cuenta de rol <strong>admin</strong> para cerrar la
+              votación oficial o emitir avisos Push masivos.
+            </>
+          )}
         </p>
-        <div>
+        <div className="m7-btn-row">
           <Link className="m7-btn m7-btn-primary" to="/login">
-            Ir a Iniciar Sesión
+            {user ? 'Cambiar de usuario' : 'Ir a Iniciar Sesión'}
           </Link>
         </div>
       </section>
@@ -167,7 +193,7 @@ export default function AdminPanel() {
             Panel del Comité Organizador
           </h1>
           <p style={{ margin: '0.2rem 0 0', color: 'var(--color-muted)', fontSize: '0.88rem' }}>
-            Sesión activa: <strong>{user.nombre}</strong>
+            Sesión activa: <strong>{user.nombre}</strong> (<code>{user.username}</code>)
           </p>
         </div>
 
@@ -177,6 +203,14 @@ export default function AdminPanel() {
           </span>
           <button type="button" className="m7-btn" onClick={loadAll}>
             Refrescar métricas
+          </button>
+          <button
+            type="button"
+            className="m7-btn"
+            disabled={actionBusy}
+            onClick={handleLogoutAndSwitch}
+          >
+            Cambiar usuario / Salir
           </button>
         </div>
       </div>

@@ -182,6 +182,16 @@ export default function LoginView() {
               >
                 Cargar Jurado 1
               </button>
+              <button
+                type="button"
+                className="m7-btn"
+                onClick={() => {
+                  setUsername('jurado2');
+                  setPassword('jurado123');
+                }}
+              >
+                Cargar Jurado 2
+              </button>
             </div>
           </div>
         </div>
