@@ -15,8 +15,8 @@ import { registerPushHandlers } from './modules/admin-inspector/swPushHandler.js
 
 export const SW_VERSION = 'v2';
 
-// Precaché inyectado automáticamente por vite-plugin-pwa durante npm run build
-// El módulo 4 registra el precaché y las rutas en el orden correcto.
+// El precaché inyectado por vite-plugin-pwa se entrega al módulo 4, que registra
+// las rutas en el orden correcto (Network Only y Cache Only antes que el resto).
 cleanupOutdatedCaches();
 
 // Integrante 3: completar ciclo de vida y gestión de actualizaciones controladas
@@ -44,6 +44,6 @@ self.addEventListener('activate', (event) => {
 });
 
 // Registro desacoplado de los módulos de caché, sync y push
-registerCacheRoutes(self.__WB_MANIFEST);
+registerCacheRoutes(self.__WB_MANIFEST || []);
 registerSyncHandlers();
 registerPushHandlers();

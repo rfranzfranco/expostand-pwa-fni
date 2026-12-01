@@ -107,7 +107,7 @@ export function registerServiceWorker(onUpdateAvailable) {
     window.location.reload();
   });
 
-  if (import.meta.env.DEV) {
+  if (import.meta.env?.DEV) {
     return;
   }
 
