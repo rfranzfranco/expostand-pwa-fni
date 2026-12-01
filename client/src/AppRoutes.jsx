@@ -1,20 +1,18 @@
+import { lazy } from 'react';
 import { Route, Routes } from 'react-router-dom';
 import AppShell from './modules/shell/AppShell.jsx';
 import StandCatalog from './modules/install/StandCatalog.jsx';
-import StandDetail from './modules/install/StandDetail.jsx';
-import ScheduleView from './modules/install/ScheduleView.jsx';
-import FavoritesView from './modules/storage/FavoritesView.jsx';
-import JuryRubricView from './modules/storage/JuryRubricView.jsx';
-import QrScannerView from './modules/sync-hardware/QrScannerView.jsx';
-import RankingView from './modules/admin-inspector/RankingView.jsx';
-import AdminPanel from './modules/admin-inspector/AdminPanel.jsx';
-import LoginView from './modules/admin-inspector/LoginView.jsx';
-import PwaInspectorView from './modules/admin-inspector/PwaInspectorView.jsx';
 
-/**
- * Archivo puente único de rutas (SDD §2).
- * Cada integrante implementa la vista correspondiente dentro de su propia carpeta en src/modules/.
- */
+const StandDetail = lazy(() => import('./modules/install/StandDetail.jsx'));
+const ScheduleView = lazy(() => import('./modules/install/ScheduleView.jsx'));
+const FavoritesView = lazy(() => import('./modules/storage/FavoritesView.jsx'));
+const JuryRubricView = lazy(() => import('./modules/storage/JuryRubricView.jsx'));
+const QrScannerView = lazy(() => import('./modules/sync-hardware/QrScannerView.jsx'));
+const RankingView = lazy(() => import('./modules/admin-inspector/RankingView.jsx'));
+const AdminPanel = lazy(() => import('./modules/admin-inspector/AdminPanel.jsx'));
+const LoginView = lazy(() => import('./modules/admin-inspector/LoginView.jsx'));
+const PwaInspectorView = lazy(() => import('./modules/admin-inspector/PwaInspectorView.jsx'));
+
 export default function AppRoutes() {
   return (
     <Routes>
@@ -40,3 +38,4 @@ export default function AppRoutes() {
     </Routes>
   );
 }
+

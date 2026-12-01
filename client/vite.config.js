@@ -15,6 +15,8 @@ export default defineConfig({
       manifest: false,
       injectManifest: {
         globPatterns: ['**/*.{js,css,html,svg,png,webp,webmanifest}'],
+        // Excluir pósters del precaché para que el Integrante 4 demuestre Cache First en runtime (expostand-images-v1)
+        globIgnores: ['posters/**'],
       },
       devOptions: {
         enabled: false,
