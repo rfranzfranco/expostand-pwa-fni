@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { getSchedule } from '../../services/apiClient.js';
+import './install.css';
 
 /**
  * Módulo 2 (Integrante 2) — Cronograma de exposiciones (/horarios).

@@ -8,6 +8,7 @@
  */
 import { useState } from 'react';
 import { useInstallPrompt } from './useInstallPrompt.js';
+import './install.css';
 
 export default function InstallButton() {
   const { canInstall, isIOS, isInstalled, triggerInstall } = useInstallPrompt();

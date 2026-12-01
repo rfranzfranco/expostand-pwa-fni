@@ -2,6 +2,8 @@ import { useEffect, useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { getStands } from '../../services/apiClient.js';
 import InstallButton from './InstallButton.jsx';
+import StandPoster from './StandPoster.jsx';
+import './install.css';
 
 /**
  * Módulo 2 (Integrante 2) — Catálogo filtrable de stands con botón de instalación.
@@ -86,11 +88,11 @@ export default function StandCatalog() {
       {loading && (
         <div className="card-grid">
           {[1, 2, 3, 4].map((n) => (
-            <div key={n} className="card skeleton-card" aria-hidden="true">
-              <div className="skeleton skeleton-poster" />
-              <div className="skeleton skeleton-line" style={{ width: '40%' }} />
-              <div className="skeleton skeleton-line" style={{ width: '80%' }} />
-              <div className="skeleton skeleton-line" style={{ width: '65%' }} />
+            <div key={n} className="card catalog-skeleton-card" aria-hidden="true">
+              <div className="catalog-skeleton catalog-skeleton-poster" />
+              <div className="catalog-skeleton catalog-skeleton-line" style={{ width: '40%' }} />
+              <div className="catalog-skeleton catalog-skeleton-line" style={{ width: '80%' }} />
+              <div className="catalog-skeleton catalog-skeleton-line" style={{ width: '65%' }} />
             </div>
           ))}
         </div>
@@ -105,11 +107,12 @@ export default function StandCatalog() {
 
       {!loading && (
         <div className="card-grid">
-          {filtered.map((stand) => (
+          {filtered.map((stand, idx) => (
             <article key={stand.code} className="card stand-card">
-              <div className="stand-poster-placeholder" aria-hidden="true">
-                {stand.code} · {stand.categoria}
-              </div>
+              <StandPoster
+                stand={stand}
+                priority={idx === 0 ? 'high' : idx < 3 ? 'normal' : 'lazy'}
+              />
               <div className="stand-card-body">
                 <span className="badge-code">{stand.code}</span>
                 <span className="badge-category">{stand.categoria}</span>

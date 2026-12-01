@@ -2,6 +2,8 @@ import { useEffect, useState, useId } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { getStandByCode } from '../../services/apiClient.js';
 import { SYNC_STATUS } from '../../../../shared/contracts.js';
+import StandPoster from './StandPoster.jsx';
+import './install.css';
 
 /**
  * Módulo 2 (Integrante 2) — Ficha detallada del stand.
@@ -137,34 +139,34 @@ export default function StandDetail() {
       <Link to="/" className="back-link">← Volver al catálogo</Link>
 
       <header className="stand-detail-header">
-        <div className="stand-poster-placeholder stand-poster-placeholder--large" aria-hidden="true">
-          {stand.code} · {stand.categoria}
+        <StandPoster stand={stand} variant="large" priority="high" />
+
+        <div className="stand-detail-info">
+          <div className="stand-detail-meta">
+            <span className="badge-code">{stand.code}</span>
+            <span className="badge-category">{stand.categoria}</span>
+          </div>
+
+          <h1 className="page-title" style={{ marginBlockStart: '0.5rem' }}>
+            {stand.nombreProyecto}
+          </h1>
+
+          <p className="stand-detail-summary">{stand.resumen}</p>
+
+          <dl className="stand-detail-dl">
+            <dt>Ubicación</dt>
+            <dd>📍 {stand.ubicacion}</dd>
+            <dt>Horario</dt>
+            <dd>🕐 {stand.horarioExposicion}</dd>
+            <dt>Equipo</dt>
+            <dd>👥 {stand.integrantes.join(', ')}</dd>
+          </dl>
+
+          {/* Botón Web Share */}
+          <button className="btn-share" onClick={handleShare} aria-live="polite">
+            {shareStatus === 'copied' ? '✅ Enlace copiado' : '🔗 Compartir este stand'}
+          </button>
         </div>
-
-        <div className="stand-detail-meta">
-          <span className="badge-code">{stand.code}</span>
-          <span className="badge-category">{stand.categoria}</span>
-        </div>
-
-        <h1 className="page-title" style={{ marginBlockStart: '0.5rem' }}>
-          {stand.nombreProyecto}
-        </h1>
-
-        <p className="stand-detail-summary">{stand.resumen}</p>
-
-        <dl className="stand-detail-dl">
-          <dt>Ubicación</dt>
-          <dd>📍 {stand.ubicacion}</dd>
-          <dt>Horario</dt>
-          <dd>🕐 {stand.horarioExposicion}</dd>
-          <dt>Equipo</dt>
-          <dd>👥 {stand.integrantes.join(', ')}</dd>
-        </dl>
-
-        {/* Botón Web Share */}
-        <button className="btn-share" onClick={handleShare} aria-live="polite">
-          {shareStatus === 'copied' ? '✅ Enlace copiado' : '🔗 Compartir este stand'}
-        </button>
       </header>
 
       {/* Formulario de voto visitante */}
@@ -209,7 +211,7 @@ export default function StandDetail() {
                       value={n}
                       checked={rating === n}
                       onChange={() => setRating(n)}
-                      className="sr-only"
+                      className="install-sr-only"
                     />
                     ★
                   </label>
