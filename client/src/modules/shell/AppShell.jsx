@@ -3,7 +3,7 @@ import { Link, Outlet } from 'react-router-dom';
 import StatusBanner from './StatusBanner.jsx';
 import Navbar from './Navbar.jsx';
 import SkeletonCard from './SkeletonCard.jsx';
-import './theme.css';
+import './styles/theme.css';
 
 export default function AppShell() {
   return (
