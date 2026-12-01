@@ -2,6 +2,8 @@ import { useEffect, useState, useId } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { getStandByCode } from '../../services/apiClient.js';
 import { SYNC_STATUS } from '../../../../shared/contracts.js';
+import { isFavorite, toggleFavorite } from '../storage/db.js';
+import { submitVoteOrQueue } from '../sync-hardware/syncManager.js';
 import StandPoster from './StandPoster.jsx';
 import './install.css';
 
@@ -46,11 +48,39 @@ export default function StandDetail() {
   const [voteStatus, setVoteStatus] = useState(null); // 'sending' | 'sent' | 'queued' | 'error'
   const [shareStatus, setShareStatus] = useState(null); // 'copied' | null
 
+  // Estado del favorito (Integrante 5 — IndexedDB)
+  const [favorite, setFavorite] = useState(false);
+  const [favoriteBusy, setFavoriteBusy] = useState(false);
+  const [favoriteFeedback, setFavoriteFeedback] = useState(null);
+
   useEffect(() => {
     getStandByCode(code)
       .then(setStand)
       .catch((err) => setError(err.message));
   }, [code]);
+
+  // Consulta si el stand ya está guardado en favoritos.
+  useEffect(() => {
+    let active = true;
+    isFavorite(code)
+      .then((value) => {
+        if (active) setFavorite(value);
+      })
+      .catch(() => {
+        // IndexedDB no disponible: el corazón queda inactivo sin romper la ficha.
+        if (active) setFavorite(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [code]);
+
+  // Oculta el aviso del corazón pasados unos segundos.
+  useEffect(() => {
+    if (!favoriteFeedback) return undefined;
+    const timer = setTimeout(() => setFavoriteFeedback(null), 2500);
+    return () => clearTimeout(timer);
+  }, [favoriteFeedback]);
 
   // ── Web Share API ──────────────────────────────────────────────
   async function handleShare() {
@@ -78,6 +108,26 @@ export default function StandDetail() {
     }
   }
 
+  // ── Favorito (IndexedDB) ───────────────────────────────────────
+  async function handleToggleFavorite() {
+    if (!stand) return;
+    setFavoriteBusy(true);
+    try {
+      const saved = await toggleFavorite({
+        standCode: stand.code,
+        nombreProyecto: stand.nombreProyecto,
+      });
+      setFavorite(saved);
+      setFavoriteFeedback(
+        saved ? 'Guardado en favoritos' : 'Eliminado de favoritos',
+      );
+    } catch {
+      setFavoriteFeedback('No se pudo guardar el favorito');
+    } finally {
+      setFavoriteBusy(false);
+    }
+  }
+
   // ── Formulario de voto visitante ───────────────────────────────
   async function handleVoteSubmit(e) {
     e.preventDefault();
@@ -95,36 +145,17 @@ export default function StandDetail() {
     setVoteStatus('sending');
 
     try {
-      // Intenta envío directo; si falla o está offline → encola en outbox_votos
-      if (!navigator.onLine) throw new Error('offline');
-
-      const res = await fetch('/api/votes', {
-        method: 'POST',
-        credentials: 'include',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-
-      if (res.ok || res.status === 200) {
+      // Envío directo si hay red; si no, encola en outbox_votos con badge y Background Sync.
+      const result = await submitVoteOrQueue(payload);
+      if (result.status === SYNC_STATUS.PENDING) {
+        setVoteStatus('queued');
+      } else if (result.status === SYNC_STATUS.SYNCED) {
         setVoteStatus('sent');
-      } else if (res.status === 409) {
-        setVoteStatus('error');
       } else {
-        throw new Error(`HTTP ${res.status}`);
+        setVoteStatus('error');
       }
     } catch {
-      // Encolar en IndexedDB (el Integrante 5 expone enqueueVote)
-      try {
-        const { enqueueVote } = await import('../storage/db.js');
-        await enqueueVote(payload);
-        setVoteStatus('queued');
-      } catch {
-        // db.js todavía no disponible → guardar en localStorage como respaldo mínimo
-        const pending = JSON.parse(localStorage.getItem('expo_pending_votes') || '[]');
-        pending.push({ ...payload, status: SYNC_STATUS.PENDING });
-        localStorage.setItem('expo_pending_votes', JSON.stringify(pending));
-        setVoteStatus('queued');
-      }
+      setVoteStatus('error');
     }
   }
 
@@ -145,7 +176,35 @@ export default function StandDetail() {
           <div className="stand-detail-meta">
             <span className="badge-code">{stand.code}</span>
             <span className="badge-category">{stand.categoria}</span>
+
+            {/* Corazón: agrega o quita el stand de favoritos en IndexedDB */}
+            <button
+              type="button"
+              className={`btn-favorite${favorite ? ' is-active' : ''}`}
+              onClick={handleToggleFavorite}
+              aria-pressed={favorite}
+              aria-label={
+                favorite
+                  ? `Quitar ${stand.nombreProyecto} de favoritos`
+                  : `Agregar ${stand.nombreProyecto} a favoritos`
+              }
+              title={favorite ? 'Quitar de favoritos' : 'Agregar a favoritos'}
+              disabled={favoriteBusy}
+            >
+              <span className="btn-favorite-icon" aria-hidden="true">
+                {favorite ? '♥' : '♡'}
+              </span>
+              <span className="btn-favorite-label">
+                {favoriteBusy ? 'Guardando…' : favorite ? 'En favoritos' : 'Favorito'}
+              </span>
+            </button>
           </div>
+
+          {favoriteFeedback && (
+            <p role="status" className="btn-favorite-feedback">
+              {favoriteFeedback}
+            </p>
+          )}
 
           <h1 className="page-title" style={{ marginBlockStart: '0.5rem' }}>
             {stand.nombreProyecto}
