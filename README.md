@@ -24,24 +24,6 @@ Antes de escribir código, revisa los documentos base en Markdown (o sus version
 
 ---
 
-## Estructura Desacoplada y Asignación de Ramas
-
-Cada integrante trabaja en su propia carpeta y rama sin pisar los archivos de los demás:
-
-| Integrante | Módulo / Carpeta Exclusiva | Rama Sugerida | Responsabilidad Principal |
-| :---: | :--- | :--- | :--- |
-| **1** | `client/src/modules/shell/` + `client/public/offline.html` | `feat/m1-shell` | App Shell, diseño responsive, skeletons y Core Web Vitals |
-| **2** | `client/public/manifest.webmanifest`, `icons/`, `client/src/modules/install/` | `feat/m2-manifest-catalog` | Manifest, `beforeinstallprompt`, guía iOS, catálogo y Web Share |
-| **3** | `client/src/modules/sw-lifecycle/` + base `client/src/sw.js` | `feat/m3-sw-lifecycle` | Registro SW, ciclo `v1 → v2` y actualización vía `postMessage` |
-| **4** | `client/src/modules/cache-rules/` | `feat/m4-cache-strategies` | Las 5 estrategias de caché con Workbox y `ExpirationPlugin` |
-| **5** | `client/src/modules/storage/` | `feat/m5-indexeddb-jury` | IndexedDB (`idb`), favoritos, rúbrica Jurado offline y seguridad |
-| **6** | `client/src/modules/sync-hardware/` | `feat/m6-sync-qr` | Background Sync (+ fallback `online`), lector QR y Badging API |
-| **7** | `server/` + `client/src/modules/admin-inspector/` | `feat/m7-backend-admin` | Backend Express, Push VAPID, Panel Admin, Inspector PWA e HTTPS |
-
-> **Contratos congelados:** `shared/contracts.js` y `shared/mockStands.json` permiten que los Integrantes 1 al 6 desarrollen y prueben de forma asíncrona con `VITE_USE_MOCKS=true` (ya activo por defecto en `client/.env.development`) sin esperar al backend.
-
----
-
 ## Arranque Rápido en `localhost`
 
 Requisitos: **Node.js 20+** y **npm**.
