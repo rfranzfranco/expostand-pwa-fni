@@ -13,7 +13,7 @@ import { registerCacheRoutes } from './modules/cache-rules/registerRoutes.js';
 import { registerSyncHandlers } from './modules/sync-hardware/swSyncHandler.js';
 import { registerPushHandlers } from './modules/admin-inspector/swPushHandler.js';
 
-export const SW_VERSION = 'v1';
+export const SW_VERSION = 'v2';
 
 // Precaché inyectado automáticamente por vite-plugin-pwa durante npm run build
 precacheAndRoute(self.__WB_MANIFEST || []);
@@ -26,8 +26,21 @@ self.addEventListener('message', (event) => {
   }
 });
 
+// Integrante 3: toma de control inmediata al activarse la nueva versión
 self.addEventListener('activate', (event) => {
-  event.waitUntil(self.clients.claim());
+  event.waitUntil(
+    (async () => {
+      await self.clients.claim();
+
+      const clients = await self.clients.matchAll({ type: 'window' });
+      for (const client of clients) {
+        client.postMessage({
+          type: 'SW_ACTIVATED',
+          version: SW_VERSION,
+        });
+      }
+    })()
+  );
 });
 
 // Registro desacoplado de los módulos de caché, sync y push
