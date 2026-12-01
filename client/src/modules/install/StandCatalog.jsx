@@ -1,8 +1,8 @@
 import { useEffect, useState, useMemo } from 'react';
-import { Link } from 'react-router-dom';
 import { getStands } from '../../services/apiClient.js';
+import { getFavorites, toggleFavorite } from '../storage/db.js';
 import InstallButton from './InstallButton.jsx';
-import StandPoster from './StandPoster.jsx';
+import StandCard from './StandCard.jsx';
 import './install.css';
 
 /**
@@ -16,12 +16,59 @@ export default function StandCatalog() {
   const [search, setSearch] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('Todas');
 
+  // Favoritos (Integrante 5 — IndexedDB)
+  const [favoriteCodes, setFavoriteCodes] = useState(() => new Set());
+  const [favoriteBusyCode, setFavoriteBusyCode] = useState(null);
+  const [favoriteError, setFavoriteError] = useState(null);
+
   useEffect(() => {
     getStands()
       .then((data) => setStands(data.stands || []))
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false));
   }, []);
+
+  // Carga los códigos favoritos para pintar el corazón en cada tarjeta.
+  useEffect(() => {
+    let active = true;
+    getFavorites()
+      .then((favoritos) => {
+        if (active) setFavoriteCodes(new Set(favoritos.map((f) => f.standCode)));
+      })
+      .catch(() => {
+        // IndexedDB no disponible: el catálogo sigue funcionando sin corazones activos.
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!favoriteError) return undefined;
+    const timer = setTimeout(() => setFavoriteError(null), 3000);
+    return () => clearTimeout(timer);
+  }, [favoriteError]);
+
+  // Agrega o quita el favorito desde la tarjeta del catálogo.
+  async function handleToggleFavorite(stand) {
+    setFavoriteBusyCode(stand.code);
+    try {
+      const saved = await toggleFavorite({
+        standCode: stand.code,
+        nombreProyecto: stand.nombreProyecto,
+      });
+      setFavoriteCodes((prev) => {
+        const next = new Set(prev);
+        if (saved) next.add(stand.code);
+        else next.delete(stand.code);
+        return next;
+      });
+    } catch {
+      setFavoriteError('No se pudo guardar el favorito en este dispositivo.');
+    } finally {
+      setFavoriteBusyCode(null);
+    }
+  }
 
   // Categorías únicas derivadas de los datos
   const categories = useMemo(() => {
@@ -85,6 +132,12 @@ export default function StandCatalog() {
         </p>
       )}
 
+      {favoriteError && (
+        <p role="alert" style={{ color: 'var(--color-danger)' }}>
+          {favoriteError}
+        </p>
+      )}
+
       {loading && (
         <div className="card-grid">
           {[1, 2, 3, 4].map((n) => (
@@ -108,24 +161,14 @@ export default function StandCatalog() {
       {!loading && (
         <div className="card-grid">
           {filtered.map((stand, idx) => (
-            <article key={stand.code} className="card stand-card">
-              <StandPoster
-                stand={stand}
-                priority={idx === 0 ? 'high' : idx < 3 ? 'normal' : 'lazy'}
-              />
-              <div className="stand-card-body">
-                <span className="badge-code">{stand.code}</span>
-                <span className="badge-category">{stand.categoria}</span>
-              </div>
-              <h2 className="stand-card-title">{stand.nombreProyecto}</h2>
-              <p className="stand-card-summary">{stand.resumen}</p>
-              <p className="stand-card-meta">
-                📍 {stand.ubicacion} &nbsp;·&nbsp; 🕐 {stand.horarioExposicion}
-              </p>
-              <Link className="stand-card-link" to={`/stand/${stand.code}`}>
-                Ver ficha del stand →
-              </Link>
-            </article>
+            <StandCard
+              key={stand.code}
+              stand={stand}
+              priority={idx === 0 ? 'high' : idx < 3 ? 'normal' : 'lazy'}
+              favorite={favoriteCodes.has(stand.code)}
+              favoriteBusy={favoriteBusyCode === stand.code}
+              onToggleFavorite={handleToggleFavorite}
+            />
           ))}
         </div>
       )}

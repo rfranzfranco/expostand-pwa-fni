@@ -1,0 +1,406 @@
+/* =====================================================
+   MÓDULO 5 — Favoritos, cuota y rúbrica del jurado
+   (prefijo m5- para evitar colisiones con otros módulos).
+   Las tarjetas reutilizan las clases del catálogo (M2).
+   ===================================================== */
+
+.m5-favorites {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.m5-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.m5-pill {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-success);
+  background: #ECFDF5;
+  padding-inline: 0.65rem;
+  padding-block: 0.2rem;
+  border-radius: 999px;
+}
+
+.m5-feedback {
+  margin: 0;
+  padding: 0.6rem 0.85rem;
+  border-radius: 0.5rem;
+  background: #ECFDF5;
+  color: #065F46;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.m5-feedback.is-error {
+  background: #FEF2F2;
+  color: #991B1B;
+}
+
+.m5-empty p {
+  margin: 0 0 0.5rem;
+}
+
+.m5-retry {
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.m5-retry:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.m5-quota-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+.m5-quota-bar {
+  block-size: 0.5rem;
+  margin-block-start: 0.5rem;
+  background: #E2E8F0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.m5-quota-fill {
+  display: block;
+  block-size: 100%;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+  border-radius: inherit;
+}
+
+.m5-quota-note {
+  margin: 0.4rem 0 0;
+  font-size: 0.78rem;
+  color: var(--color-muted);
+}
+
+/* =====================================================
+   Fase 3 — Rúbrica del jurado (guardado local)
+   ===================================================== */
+
+.m5-jury {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.m5-demo-banner {
+  margin: 0;
+  padding: 0.6rem 0.85rem;
+  border-radius: 0.5rem;
+  background: #FEF3C7;
+  color: #92400E;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.m5-auth-note {
+  margin: 0;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid #BFDBFE;
+  border-radius: 0.5rem;
+  background: #EFF6FF;
+  color: #1E3A8A;
+  font-size: 0.85rem;
+}
+
+.m5-auth-note a {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.m5-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.m5-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.m5-label {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--color-ink);
+}
+
+.m5-hint {
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--color-muted);
+}
+
+.m5-select,
+.m5-input,
+.m5-textarea {
+  inline-size: 100%;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  font: inherit;
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+
+.m5-select:focus-visible,
+.m5-input:focus-visible,
+.m5-textarea:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.m5-textarea {
+  resize: vertical;
+  min-block-size: 4.5rem;
+}
+
+.m5-inline-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.m5-link-button {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-primary);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.m5-link-button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 0.2rem;
+}
+
+.m5-fieldset {
+  margin: 0;
+  padding: 0;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.m5-criteria {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+}
+
+.m5-criterion {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.m5-criterion-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.m5-criterion-inputs {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.m5-input--number {
+  inline-size: 5.5rem;
+}
+
+.m5-criterion-max {
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}
+
+.m5-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid #BFDBFE;
+  border-radius: 0.75rem;
+  background: #EFF6FF;
+}
+
+.m5-total-label {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.m5-total-label small {
+  font-weight: 400;
+  color: var(--color-muted);
+}
+
+.m5-total-value {
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: var(--color-primary);
+  line-height: 1;
+}
+
+.m5-total-max {
+  margin-inline-start: 0.15rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+.m5-counter {
+  align-self: flex-end;
+  font-size: 0.75rem;
+  color: var(--color-muted);
+}
+
+.m5-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.m5-actions-hint {
+  margin: -0.5rem 0 0;
+  text-align: right;
+}
+
+.m5-primary {
+  padding: 0.55rem 1.2rem;
+  border: 1px solid var(--color-primary);
+  border-radius: 0.5rem;
+  background: var(--color-primary);
+  color: #FFFFFF;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: filter 0.15s;
+}
+
+.m5-primary:hover {
+  filter: brightness(1.08);
+}
+
+.m5-primary:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.m5-primary:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 2px;
+}
+
+.m5-subtitle {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.m5-eval-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.m5-eval-main {
+  min-inline-size: 0;
+}
+
+.m5-eval-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.m5-eval-meta {
+  margin: 0.35rem 0 0;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+.m5-eval-obs {
+  margin: 0.35rem 0 0;
+  font-size: 0.85rem;
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
+
+.m5-eval-error {
+  margin: 0.35rem 0 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-danger);
+}
+
+.m5-status {
+  display: inline-block;
+  padding-inline: 0.55rem;
+  padding-block: 0.1rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.m5-status--pending {
+  color: #92400E;
+  background: #FEF3C7;
+}
+
+.m5-status--synced {
+  color: #065F46;
+  background: #ECFDF5;
+}
+
+.m5-status--rejected {
+  color: #991B1B;
+  background: #FEF2F2;
+}
+
+@media (max-width: 30rem) {
+  .m5-total {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .m5-actions {
+    justify-content: stretch;
+  }
+
+  .m5-primary {
+    inline-size: 100%;
+  }
+}
