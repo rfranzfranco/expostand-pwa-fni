@@ -21,7 +21,8 @@ export default function StandPoster({ stand, variant = 'card', priority = 'norma
         className={`stand-poster-placeholder${isLarge ? ' stand-poster-placeholder--large' : ''}`}
         aria-hidden="true"
       >
-        {stand.code} · {stand.categoria}
+        {stand.code}
+        {stand.categoria ? ` · ${stand.categoria}` : ''}
       </div>
     );
   }

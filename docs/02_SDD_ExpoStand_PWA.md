@@ -249,3 +249,5 @@ Implementado con la librería `idb`:
 | **SPEC-04** | **Given** más de 30 imágenes consultadas, **When** el usuario navega nuevas fichas, **Then** Workbox `ExpirationPlugin` mantiene máximo 30 entradas en `expostand-images-v1`. |
 | **SPEC-05** | **Given** el Admin cierra la votación y envía broadcast Push, **When** la app está minimizada o cerrada en un celular suscrito, **Then** el dispositivo muestra la notificación nativa y al tocarla navega a `/ranking`. |
 | **SPEC-06** | **Given** un nuevo despliegue cambia la versión de caché (`v1 → v2`), **When** un usuario tiene una pestaña abierta, **Then** aparece el banner de actualización y al confirmarlo envía `SKIP_WAITING` vía `postMessage` y activa `v2`. |
+
+Estos criterios son ejecutables: `npm run test:specs` ejecuta `tests/specs/spec-01.test.js` … `spec-06.test.js` con `node:test`, simulando el Service Worker, Cache Storage, IndexedDB, Badging API y Push API. `npm test` también incluye el smoke test del servidor (`server/src/smokeTest.js`). Las pruebas de dispositivo real (Modo Avión, cámara y notificaciones del sistema) se mantienen como verificación manual complementaria.

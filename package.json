@@ -9,6 +9,12 @@
     "dev:client": "npm --prefix client run dev",
     "dev:server": "npm --prefix server run dev",
     "build:client": "npm --prefix client run build",
-    "preview:client": "npm --prefix client run preview"
+    "preview:client": "npm --prefix client run preview",
+    "test:specs": "node --test tests/specs/*.test.js",
+    "test:smoke": "npm --prefix server run test:smoke",
+    "test": "npm run test:specs && npm run test:smoke"
+  },
+  "devDependencies": {
+    "fake-indexeddb": "^6.2.8"
   }
 }

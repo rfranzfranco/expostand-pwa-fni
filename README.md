@@ -63,6 +63,17 @@ npm run preview:client
 
 > Para conectar tu frontend contra el servidor local real en lugar de `mockStands.json`, crea `client/.env.local` con `VITE_USE_MOCKS=false` (el archivo `.env.local` está ignorado en Git).
 
+### Verificación automática (SPEC-01..06)
+
+```bash
+npm install          # instala fake-indexeddb para el arnés de pruebas
+npm run test:specs   # criterios ejecutables SPEC-01 a SPEC-06 (node:test)
+npm run test:smoke   # endpoints, RBAC, idempotencia y cierre del backend
+npm test             # ambos
+```
+
+Cada escenario vive en `tests/specs/spec-0N.test.js` y simula el Service Worker, IndexedDB, el badge, Push y el ciclo de actualización sin necesitar navegador.
+
 ---
 
 ## Flujo de Trabajo en Git (Para los 7 Integrantes)

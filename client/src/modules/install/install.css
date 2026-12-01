@@ -344,6 +344,69 @@
   background: #EFF6FF;
 }
 
+/* ── Botón de favorito (Integrante 5 — IndexedDB) ── */
+.btn-favorite {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-inline-start: auto;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-muted);
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+
+.btn-favorite:hover {
+  color: var(--color-danger);
+  border-color: #FCA5A5;
+}
+
+.btn-favorite.is-active {
+  color: var(--color-danger);
+  background: #FEF2F2;
+  border-color: #FCA5A5;
+}
+
+.btn-favorite:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.btn-favorite:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.btn-favorite-icon {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+/* Variante solo-icono usada en las tarjetas del catálogo y de favoritos. */
+.btn-favorite--icon {
+  inline-size: 2rem;
+  block-size: 2rem;
+  padding: 0;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.btn-favorite--icon .btn-favorite-icon {
+  font-size: 1.05rem;
+}
+
+.btn-favorite-feedback {
+  margin: 0.35rem 0 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-success);
+}
+
 /* ── Formulario de voto ── */
 .vote-section {
   margin-block-start: 0;
