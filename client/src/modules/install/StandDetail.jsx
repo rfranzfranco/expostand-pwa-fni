@@ -2,6 +2,7 @@ import { useEffect, useState, useId } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { getStandByCode } from '../../services/apiClient.js';
 import { SYNC_STATUS } from '../../../../shared/contracts.js';
+import { submitVoteOrQueue } from '../sync-hardware/syncManager.js';
 import StandPoster from './StandPoster.jsx';
 import './install.css';
 
@@ -95,36 +96,17 @@ export default function StandDetail() {
     setVoteStatus('sending');
 
     try {
-      // Intenta envío directo; si falla o está offline → encola en outbox_votos
-      if (!navigator.onLine) throw new Error('offline');
-
-      const res = await fetch('/api/votes', {
-        method: 'POST',
-        credentials: 'include',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-
-      if (res.ok || res.status === 200) {
+      // Envío directo si hay red; si no, encola en outbox_votos con badge y Background Sync.
+      const result = await submitVoteOrQueue(payload);
+      if (result.status === SYNC_STATUS.PENDING) {
+        setVoteStatus('queued');
+      } else if (result.status === SYNC_STATUS.SYNCED) {
         setVoteStatus('sent');
-      } else if (res.status === 409) {
-        setVoteStatus('error');
       } else {
-        throw new Error(`HTTP ${res.status}`);
+        setVoteStatus('error');
       }
     } catch {
-      // Encolar en IndexedDB (el Integrante 5 expone enqueueVote)
-      try {
-        const { enqueueVote } = await import('../storage/db.js');
-        await enqueueVote(payload);
-        setVoteStatus('queued');
-      } catch {
-        // db.js todavía no disponible → guardar en localStorage como respaldo mínimo
-        const pending = JSON.parse(localStorage.getItem('expo_pending_votes') || '[]');
-        pending.push({ ...payload, status: SYNC_STATUS.PENDING });
-        localStorage.setItem('expo_pending_votes', JSON.stringify(pending));
-        setVoteStatus('queued');
-      }
+      setVoteStatus('error');
     }
   }
 
