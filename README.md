@@ -55,35 +55,3 @@ npm test             # ambos
 ```
 
 Cada escenario vive en `tests/specs/spec-0N.test.js` y simula el Service Worker, IndexedDB, el badge, Push y el ciclo de actualización sin necesitar navegador.
-
----
-
-## Flujo de Trabajo en Git (Para los 7 Integrantes)
-
-> **Prerrequisito:** Acepta primero la invitación como colaborador del repositorio privado en GitHub (revisa tu correo o notificaciones de GitHub).
-
-1. **Clonar el repositorio y cambiar a `develop`:**
-   ```bash
-   git clone https://github.com/rfranzfranco/expostand-pwa-fni.git
-   cd expostand-pwa-fni
-   git checkout develop
-   git pull origin develop
-   ```
-
-2. **Crear tu rama asignada desde `develop`** (ejemplo para el Integrante 2):
-   ```bash
-   git checkout -b feat/m2-manifest-catalog
-   ```
-
-3. **Guardar tus avances periódicamente:**
-   ```bash
-   git status
-   git add .
-   git commit -m "feat(m2): agrega manifest y boton beforeinstallprompt"
-   git push -u origin feat/m2-manifest-catalog
-   ```
-
-4. **Integrar mediante Pull Request (PR):**
-   - En GitHub, abre un **Pull Request** desde tu rama `feat/mX-...` hacia **`develop`** (nunca hagas push directo a `main`).
-   - Antes de abrir el PR, actualiza tu rama con `git pull origin develop` para evitar conflictos.
-   - Cuando la integración en `develop` pase las pruebas del checklist del Hito correspondiente, se fusiona `develop` → `main`.
