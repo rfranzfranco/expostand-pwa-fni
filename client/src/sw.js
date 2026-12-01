@@ -7,7 +7,7 @@
  * - Integrante 6: Background Sync en modules/sync-hardware/swSyncHandler.js
  * - Integrante 7: Push y notificationclick en modules/admin-inspector/swPushHandler.js
  */
-import { cleanupOutdatedCaches, precacheAndRoute } from 'workbox-precaching';
+import { cleanupOutdatedCaches } from 'workbox-precaching';
 import { SW_MESSAGES } from '../../shared/contracts.js';
 import { registerCacheRoutes } from './modules/cache-rules/registerRoutes.js';
 import { registerSyncHandlers } from './modules/sync-hardware/swSyncHandler.js';
@@ -16,7 +16,7 @@ import { registerPushHandlers } from './modules/admin-inspector/swPushHandler.js
 export const SW_VERSION = 'v2';
 
 // Precaché inyectado automáticamente por vite-plugin-pwa durante npm run build
-precacheAndRoute(self.__WB_MANIFEST || []);
+// El módulo 4 registra el precaché y las rutas en el orden correcto.
 cleanupOutdatedCaches();
 
 // Integrante 3: completar ciclo de vida y gestión de actualizaciones controladas
@@ -44,6 +44,6 @@ self.addEventListener('activate', (event) => {
 });
 
 // Registro desacoplado de los módulos de caché, sync y push
-registerCacheRoutes();
+registerCacheRoutes(self.__WB_MANIFEST);
 registerSyncHandlers();
 registerPushHandlers();
