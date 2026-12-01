@@ -426,11 +426,18 @@ export function initSyncManager(onEvent) {
 
   const handleOffline = () => emit({ type: 'OFFLINE' });
 
+  const handleQueueChanged = () => {
+    requestBackgroundSync(SYNC_TAGS.EVALUACIONES);
+    requestBackgroundSync(SYNC_TAGS.VOTOS);
+    refreshAppBadge().then((pending) => emit({ type: 'PENDING_CHANGED', pending }));
+  };
+
   const channel = getChannel();
   if (channel) channel.addEventListener('message', handleMessage);
 
   window.addEventListener('online', handleOnline);
   window.addEventListener('offline', handleOffline);
+  window.addEventListener('expostand:queue-changed', handleQueueChanged);
 
   refreshAppBadge().then((pending) => emit({ type: 'PENDING_CHANGED', pending }));
 
@@ -438,5 +445,6 @@ export function initSyncManager(onEvent) {
     if (channel) channel.removeEventListener('message', handleMessage);
     window.removeEventListener('online', handleOnline);
     window.removeEventListener('offline', handleOffline);
+    window.removeEventListener('expostand:queue-changed', handleQueueChanged);
   };
 }

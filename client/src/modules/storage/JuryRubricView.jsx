@@ -16,6 +16,7 @@ import { Link } from 'react-router-dom';
 import {
   API_ROUTES,
   RUBRIC_CRITERIA,
+  SW_MESSAGES,
   SYNC_STATUS,
 } from '../../../../shared/contracts.js';
 import { getStands, request } from '../../services/apiClient.js';
@@ -178,6 +179,14 @@ export default function JuryRubricView() {
 
   useEffect(() => {
     refreshQueue();
+    if (typeof BroadcastChannel === 'undefined') return undefined;
+    const channel = new BroadcastChannel(SW_MESSAGES.BROADCAST_CHANNEL);
+    const onMessage = () => refreshQueue();
+    channel.addEventListener('message', onMessage);
+    return () => {
+      channel.removeEventListener('message', onMessage);
+      channel.close();
+    };
   }, [refreshQueue]);
 
   // Oculta los avisos: los errores duran más que las confirmaciones.
